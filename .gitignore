@@ -1,10 +1,13 @@
 # --- Data: Kaggle competition files must not be uploaded (see data/README.md)
 data/raw/*
 !data/raw/.gitkeep
-# Processed tables are derived from the raw data: keep them out until the
-# competition rules are confirmed to allow sharing them.
+# The rules treat the data as confidential and forbid sharing it, so derived
+# tables stay out too.
 data/processed/*
 !data/processed/.gitkeep
+# Store-department-week outputs would let anyone rebuild weekly sales
+# (forecast + error = actual). Only aggregated outputs are committed.
+outputs/forecast_errors.csv
 
 # --- Python
 __pycache__/

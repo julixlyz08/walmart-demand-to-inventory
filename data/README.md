@@ -2,7 +2,7 @@
 
 **Source:** Kaggle competition [Walmart Recruiting — Store Sales Forecasting](https://www.kaggle.com/competitions/walmart-recruiting-store-sales-forecasting/data).
 
-**Terms:** the data is provided under the competition's rules. It is **not** included in this repository. To reproduce the analysis, sign in to Kaggle, accept the competition rules and download the files yourself.
+**Terms:** the competition rules forbid sharing the data and treat it as confidential, so neither the raw files nor any table derived from them at store-department-week level is included in this repository. Only aggregated results (scorecards, summary tables, charts) are published. To reproduce the analysis, sign in to Kaggle, accept the competition rules and download the files yourself.
 
 ## How to get it
 
@@ -25,4 +25,4 @@ Then unzip the downloaded archive(s) in `data/raw/`.
 
 ## `processed/`
 
-`src/01_build_dataset.py` writes the cleaned weekly table here. It is git-ignored because it is derived from the competition data.
+`src/01_build_dataset.py` writes the cleaned weekly table here. It is git-ignored because it is derived from the competition data. The same applies to `outputs/forecast_errors.csv`.

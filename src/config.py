@@ -27,6 +27,14 @@ TEST_CSV = RAW_DIR / "test.csv"  # hidden-answer weeks: not used for scoring
 # Processed data (written by 01_build_dataset.py)
 WEEKLY_CSV = PROCESSED_DIR / "weekly.csv"
 
+# Part 1 tables (written by 02_explore.py; all aggregated, safe to publish)
+EXPLORE_WEEK_OF_YEAR_CSV = OUTPUTS_DIR / "explore_week_of_year.csv"
+EXPLORE_HOLIDAY_LIFT_CSV = OUTPUTS_DIR / "explore_holiday_lift.csv"
+EXPLORE_DEPT_PARETO_CSV = OUTPUTS_DIR / "explore_dept_pareto.csv"
+EXPLORE_STORE_TYPE_CSV = OUTPUTS_DIR / "explore_store_type.csv"
+EXPLORE_STORES_CSV = OUTPUTS_DIR / "explore_stores.csv"
+EXPLORE_DEPT_VOLATILITY_CSV = OUTPUTS_DIR / "explore_dept_volatility.csv"
+
 # Results (written by 05, 06 and 07)
 BACKTEST_SCORECARD_CSV = OUTPUTS_DIR / "backtest_scorecard.csv"
 FORECAST_ERRORS_CSV = OUTPUTS_DIR / "forecast_errors.csv"
@@ -54,6 +62,12 @@ HOLIDAY_WEEKS = {
 }
 
 MARKDOWN_COLS = [f"MarkDown{i}" for i in range(1, 6)]
+
+# ---------------------------------------------------------------------------
+# Exploration (Part 1)
+# ---------------------------------------------------------------------------
+PARETO_TOP_SHARE = 0.10          # "share of sales from the top 10% of departments"
+VOLATILITY_MIN_WEEKS = 52        # a series needs a year of data to get a coefficient of variation
 
 # ---------------------------------------------------------------------------
 # Forecasting and backtest
