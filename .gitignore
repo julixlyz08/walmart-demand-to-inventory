@@ -1,0 +1,25 @@
+# --- Data: Kaggle competition files must not be uploaded (see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+# Processed tables are derived from the raw data: keep them out until the
+# competition rules are confirmed to allow sharing them.
+data/processed/*
+!data/processed/.gitkeep
+
+# --- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# --- Private planning notes (kept locally, not published)
+PLAN.md
