@@ -42,6 +42,7 @@ BACKTEST_WEEKLY_CSV = OUTPUTS_DIR / "backtest_weekly.csv"   # chain totals per w
 BACKTEST_BY_HORIZON_CSV = OUTPUTS_DIR / "backtest_by_horizon.csv"
 SAFETY_STOCK_CSV = OUTPUTS_DIR / "safety_stock.csv"
 HOLIDAY_TRADEOFF_CSV = OUTPUTS_DIR / "holiday_tradeoff.csv"
+SAFETY_STOCK_CHECK_CSV = OUTPUTS_DIR / "safety_stock_out_of_sample.csv"
 MARKDOWN_EFFECT_CSV = OUTPUTS_DIR / "markdown_effect.csv"
 
 
@@ -127,6 +128,21 @@ RANDOM_SEED = 42
 # Inventory (Part 3)
 # ---------------------------------------------------------------------------
 SERVICE_LEVELS = [0.90, 0.95, 0.99]
+
+# Safety stock is sized from this method's backtest errors; the other method is
+# shown once alongside for comparison (it did better in holiday weeks).
+INVENTORY_METHOD = "gradient_boosting"
+INVENTORY_COMPARE_METHOD = "seasonal_naive"
+
+# Kaggle's "Christmas" week is the week AFTER Christmas; the real peak is the
+# week before. Part 3 adds that week as its own group (forecasts and the
+# backtest score keep Kaggle's flag).
+PRE_CHRISTMAS = "Pre-Christmas"
+
+# Relative errors (error / forecast) are estimated only on rows forecast at or
+# above this many dollars a week: below it the ratio explodes. These rows hold
+# ~99.6% of sales. Every row is still used when stock levels are evaluated.
+MIN_FORECAST_FOR_RATIO = 1000
 
 # Assumption (to be set and labeled in the README): cost of one dollar of lost
 # sales relative to one dollar of leftover stock. Several values are tested to
