@@ -13,7 +13,7 @@ Most projects on this dataset stop at the forecast. This one carries the forecas
 - **Demand is flat most of the year, then spikes twice.** Weeks 1–46 stay between 84% and 104% of an average week. Thanksgiving week runs at 141% and the week before Christmas at 168%. Super Bowl and Labor Day move sales by less than 8% against an average week.
 - **Kaggle's "Christmas" holiday week is the week *after* Christmas.** It sells less than a normal week (−15% in 2010, −1% in 2011), so the competition's 5× holiday weight lands on a quiet week, while the real peak goes unflagged.
 - **Gradient boosting wins overall, but not in holiday weeks.** Weighted error (WMAE) 1,797 vs 1,930 for seasonal naive (−7%). In holiday weeks, seasonal naive is better (average error $2,160 vs $2,310), almost entirely because of Thanksgiving.
-- **The last few points of service are the expensive ones.** Safety stock as a share of the forecast, in normal weeks: 21% for 90% service, 32% for 95%, 75% for 99%. Chain-wide, that is about $10M, $15M and $35M of extra stock per week.
+- **The last few points of service are the expensive ones.** Safety stock as a share of the forecast, in normal weeks: 21% for 90% service, 32% for 95%, 75% for 99%. Across the 45 stores, that is about $10M, $15M and $35M of extra stock per week.
 - **The textbook safety stock formula doesn't fit these errors.** Errors are heavy-tailed, so z × standard deviation over-stocks at 90% and under-stocks at 99%. On weeks it hadn't seen, no rule delivered 99% (best: 96.8%).
 - **At holidays, the right buffer depends on what a lost sale costs.** If a lost sale costs 3× a leftover dollar, a 90% buffer is cheapest at Super Bowl, Thanksgiving and Christmas. At 5×, a 95% buffer wins at Thanksgiving and Christmas.
 - **Markdowns: +27% without controls, +0.6% with them.** Within the same store and week, doubling markdowns goes with 0.6% more sales (95% interval −0.1% to +1.4%).
@@ -92,7 +92,7 @@ A leakage check confirms that scrambling every sale after the forecast date leav
 
 **Holt-Winters** needs two full years of history, so it only forecasts from February 2012, and I ran it on the 100 largest series. On those 3,600 rows it is the best method (WMAE 5,629 vs 5,886 for gradient boosting and 7,935 for seasonal naive). Long, steady, strongly seasonal series suit it.
 
-**Holidays, chain-wide** (forecast vs actual total sales that week)
+**Holidays, across the 45 stores** (forecast vs actual total sales that week)
 
 | Week | Gradient boosting | Seasonal naive | Average of last 4 weeks |
 |---|---|---|---|
@@ -121,7 +121,7 @@ I sized the buffer two ways: the textbook formula (z × standard deviation of th
 | Thanksgiving | 29% | 46% | 86% |
 | "Christmas" (week after) | 62% | 88% | 158% |
 | Week before Christmas | 16% | 25% | 52% |
-| Extra stock, chain-wide, normal week | $10M | $15M | $35M |
+| Extra stock across the 45 stores, normal week | $10M | $15M | $35M |
 
 ![Safety stock by service level](figures/safety_stock.png)
 

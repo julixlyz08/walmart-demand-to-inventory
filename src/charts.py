@@ -74,7 +74,7 @@ def seasonality() -> None:
                     arrowprops=dict(arrowstyle="-", color=AXIS, lw=1, shrinkA=2, shrinkB=3))
     ax.legend(loc="upper left", ncol=3, bbox_to_anchor=(0, 1.02))
     _title(fig, "Demand is flat most of the year, then spikes twice",
-           "Chain-wide weekly sales by week of the year. Super Bowl and Labor Day barely register.")
+           "Weekly sales across the 45 stores, by week of the year. Super Bowl and Labor Day barely register.")
     _save(fig, "seasonality.png")
 
 
